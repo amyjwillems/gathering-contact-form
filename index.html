@@ -251,7 +251,7 @@
         <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="8" rx="1.5" stroke="#b8a898" stroke-width="1.2"/><path d="M5 7V5a3 3 0 0 1 6 0v2" stroke="#b8a898" stroke-width="1.2" stroke-linecap="round"/></svg>
         Your info is kept private
       </span>
-      <button class="btn" onclick="handleSubmit()">Send Message</button>
+      <button class="btn" id="submitBtn" onclick="handleSubmit()">Send Message</button>
     </div>
   </div>
 
@@ -259,6 +259,12 @@
     <div class="success-circle">🙏</div>
     <h2>Message Received!</h2>
     <p>Thank you for reaching out. Someone from The Gathering will be in touch with you soon. God bless!</p>
+  </div>
+
+  <div class="success" id="errorMsg" style="display:none;">
+    <div class="success-circle" style="background:#fdecea;border-color:#f5b7b1;">⚠️</div>
+    <h2 style="color:#c0392b;">Something went wrong</h2>
+    <p>We're sorry, your message couldn't be sent. Please try emailing us directly at <a href="mailto:ContactUs@TheGatheringSquawValley.com" style="color:#7a4f2a;">ContactUs@TheGatheringSquawValley.com</a></p>
   </div>
 
 </div>
@@ -281,9 +287,34 @@
 
     if (!valid) return;
 
-    document.getElementById('formArea').style.display = 'none';
-    var s = document.getElementById('successMsg');
-    s.style.display = 'flex';
+    var btn = document.getElementById('submitBtn');
+    btn.textContent = 'Sending…';
+    btn.disabled = true;
+
+    fetch('https://formspree.io/f/xkoekpdn', {
+      method: 'POST',
+      headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        firstName: fname,
+        lastName:  document.getElementById('lname').value.trim(),
+        email:     email,
+        phone:     document.getElementById('phone').value.trim(),
+        subject:   document.getElementById('subject').value,
+        message:   msg
+      })
+    })
+    .then(function(res) {
+      document.getElementById('formArea').style.display = 'none';
+      if (res.ok) {
+        document.getElementById('successMsg').style.display = 'flex';
+      } else {
+        document.getElementById('errorMsg').style.display = 'flex';
+      }
+    })
+    .catch(function() {
+      document.getElementById('formArea').style.display = 'none';
+      document.getElementById('errorMsg').style.display = 'flex';
+    });
   }
 </script>
 </body>
