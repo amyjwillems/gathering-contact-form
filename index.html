@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contact Us – The Gathering Church</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Source+Sans+3:wght@400;500;600&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: #fdf8f3;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 2rem 1rem 3rem;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #e8ddd1;
+    padding: 2.5rem 2.5rem 2rem;
+    max-width: 540px;
+    width: 100%;
+    box-shadow: 0 2px 16px rgba(120,80,40,0.07);
+  }
+
+  .cross-icon {
+    display: block;
+    margin: 0 auto 1rem;
+    width: 32px;
+    height: 32px;
+    opacity: 0.35;
+  }
+
+  .eyebrow {
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #a07850;
+    margin-bottom: 6px;
+  }
+
+  h1 {
+    font-family: 'Lora', serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: #3b2a1a;
+    text-align: center;
+    margin-bottom: 6px;
+  }
+
+  .subtext {
+    text-align: center;
+    font-size: 14px;
+    color: #7a6352;
+    line-height: 1.6;
+    margin-bottom: 1.75rem;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+
+  label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #7a6352;
+    letter-spacing: 0.04em;
+  }
+
+  input, select, textarea {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 14px;
+    padding: 9px 12px;
+    border: 1px solid #ddd0c3;
+    border-radius: 7px;
+    background: #fdf8f3;
+    color: #3b2a1a;
+    outline: none;
+    transition: border-color 0.15s, background 0.15s;
+    width: 100%;
+  }
+
+  input::placeholder, textarea::placeholder { color: #b8a898; }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: #a07850;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(160,120,80,0.1);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 110px;
+    line-height: 1.6;
+  }
+
+  .error-ring { border-color: #c0392b !important; }
+
+  hr {
+    border: none;
+    border-top: 1px solid #ede3d9;
+    margin: 1.25rem 0;
+  }
+
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .privacy {
+    font-size: 12px;
+    color: #b8a898;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .btn {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 26px;
+    background: #7a4f2a;
+    color: #fff;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+    letter-spacing: 0.03em;
+  }
+
+  .btn:hover { background: #5e3b1e; }
+  .btn:active { transform: scale(0.97); }
+
+  .success {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    padding: 1rem 0;
+  }
+
+  .success-circle {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #f0f7ec;
+    border: 1px solid #b2d9a3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+  }
+
+  .success h2 {
+    font-family: 'Lora', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: #3b2a1a;
+  }
+
+  .success p {
+    font-size: 14px;
+    color: #7a6352;
+    line-height: 1.6;
+    max-width: 340px;
+  }
+
+  @media (max-width: 480px) {
+    .card { padding: 1.75rem 1.25rem 1.5rem; }
+    .row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="card">
+
+  <svg class="cross-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect x="13" y="2" width="6" height="28" rx="2" fill="#7a4f2a"/>
+    <rect x="2" y="10" width="28" height="6" rx="2" fill="#7a4f2a"/>
+  </svg>
+
+  <p class="eyebrow">The Gathering Church</p>
+  <h1>Get In Touch</h1>
+  <p class="subtext">We'd love to hear from you. Send us a message and we'll get back to you soon.</p>
+
+  <div id="formArea">
+    <div class="row">
+      <div class="field">
+        <label for="fname">First name</label>
+        <input type="text" id="fname" placeholder="Jane" autocomplete="given-name" />
+      </div>
+      <div class="field">
+        <label for="lname">Last name</label>
+        <input type="text" id="lname" placeholder="Smith" autocomplete="family-name" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="email">Email address</label>
+      <input type="email" id="email" placeholder="jane@example.com" autocomplete="email" />
+    </div>
+
+    <div class="field">
+      <label for="phone">Phone number <span style="font-weight:400;color:#b8a898;">(optional)</span></label>
+      <input type="tel" id="phone" placeholder="(559) 000-0000" autocomplete="tel" />
+    </div>
+
+    <div class="field">
+      <label for="subject">How can we help?</label>
+      <select id="subject">
+        <option value="" disabled selected>Select a topic…</option>
+        <option>General question</option>
+        <option>Prayer request</option>
+        <option>Service times & location</option>
+        <option>Ministries & events</option>
+        <option>Connect with the pastor</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="msg">Message</label>
+      <textarea id="msg" placeholder="How can we pray for you or help you today?"></textarea>
+    </div>
+
+    <hr />
+
+    <div class="footer">
+      <span class="privacy">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="8" rx="1.5" stroke="#b8a898" stroke-width="1.2"/><path d="M5 7V5a3 3 0 0 1 6 0v2" stroke="#b8a898" stroke-width="1.2" stroke-linecap="round"/></svg>
+        Your info is kept private
+      </span>
+      <button class="btn" onclick="handleSubmit()">Send Message</button>
+    </div>
+  </div>
+
+  <div class="success" id="successMsg">
+    <div class="success-circle">🙏</div>
+    <h2>Message Received!</h2>
+    <p>Thank you for reaching out. Someone from The Gathering will be in touch with you soon. God bless!</p>
+  </div>
+
+</div>
+
+<script>
+  function handleSubmit() {
+    var fname = document.getElementById('fname').value.trim();
+    var email = document.getElementById('email').value.trim();
+    var msg   = document.getElementById('msg').value.trim();
+    var valid = true;
+
+    [['fname', fname], ['email', email], ['msg', msg]].forEach(function(pair) {
+      var el = document.getElementById(pair[0]);
+      if (!pair[1]) {
+        el.classList.add('error-ring');
+        el.addEventListener('input', function() { el.classList.remove('error-ring'); }, { once: true });
+        valid = false;
+      }
+    });
+
+    if (!valid) return;
+
+    document.getElementById('formArea').style.display = 'none';
+    var s = document.getElementById('successMsg');
+    s.style.display = 'flex';
+  }
+</script>
+</body>
+</html>
